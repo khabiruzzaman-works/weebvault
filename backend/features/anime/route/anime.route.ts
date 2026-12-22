@@ -1,7 +1,7 @@
 import { Hono } from "hono";
-import anime_search_title_controller from "../controller/anime_search_by_title.controller.js";
-import anime_search_by_id_controller from "../controller/anime_serch_by_id.controller.js";
-import anime_search_by_genre_controller from "../controller/anime_search_by_genre.controller.js";
+import anime_search_title_controller from "../controller/anime_search_by_title.controller.ts";
+import anime_search_by_id_controller from "../controller/anime_serch_by_id.controller.ts";
+import anime_search_by_genre_controller from "../controller/anime_search_by_genre.controller.ts";
 
 const route = new Hono();
 
