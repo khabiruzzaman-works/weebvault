@@ -1,8 +1,9 @@
 import { getCookie, setCookie } from "hono/cookie";
-import { App_error, App_response } from "../../../utils/app_outcome_handler.js";
-import refresh_tokens_service from "../service/refresh_tokens.service.js";
-import { cookie_options } from "../../../utils/cookie_options.js";
-export default async function refresh_token_controller(c) {
+import { App_error, App_response } from "../../../utils/app_outcome_handler.ts";
+import refresh_tokens_service from "../service/refresh_tokens.service.ts";
+import { cookie_options } from "../../../utils/cookie_options.ts";
+import type { Context } from "hono";
+export default async function refresh_token_controller(c:Context) {
   const token =  getCookie(c, "refreshToken");
   if (!token) {
     throw new App_error("token is expired", 401, "NO_REFRESH_TOKEN");
@@ -14,7 +15,10 @@ export default async function refresh_token_controller(c) {
     "refreshToken",
     refreshed_data.new_refresh_token,
     cookie_options,
-  );
+   );
+  if (!refreshed_data.user_with_new_refresh) {
+    throw new App_error("token is expired", 401, "NO_REFRESH_TOKEN");
+  }
 
   return new App_response("tokens are refreshed", 200, {
     user: {

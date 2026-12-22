@@ -1,8 +1,8 @@
-import { App_error } from "../../../utils/app_outcome_handler.js";
-import { hash_token } from "../../../utils/token_hasher.js";
-import User from "../../user/model/user.model.js";
+import { App_error } from "../../../utils/app_outcome_handler.ts";
+import { hash_token } from "../../../utils/token_hasher.ts";
+import User from "../../user/model/user.model.ts";
 
-export async function login_service({ email, password }) {
+export async function login_service({ email, password }:{email:string,password:string}) {
   const does_exist = await User.findOne({ email }).select("+password");
 
   if (!does_exist) {
@@ -28,7 +28,7 @@ export async function login_service({ email, password }) {
   return does_exist;
 }
 
-export async function update_refresh_token(_id, token) {
+export async function update_refresh_token(_id:string, token:string) {
   const hashed_refresh_token = hash_token(token);
   const updated_user = await User.findByIdAndUpdate(
     _id,

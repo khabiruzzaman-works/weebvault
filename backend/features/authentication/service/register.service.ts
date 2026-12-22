@@ -1,7 +1,7 @@
-import { App_error } from "../../../utils/app_outcome_handler.js";
-import User from "../../user/model/user.model.js";
+import { App_error } from "../../../utils/app_outcome_handler.ts";
+import User from "../../user/model/user.model.ts";
 
-export default async function register_service({ name, email, password }) {
+export default async function register_service( name:string, email:string, password:string ) {
   const is_already_exist = await User.findOne({ email });
 
   if (is_already_exist) {

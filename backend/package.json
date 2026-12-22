@@ -1,16 +1,18 @@
 {
   "name": "backend",
-  "module": "server.js",
+  "module": "server.ts",
   "type": "module",
   "scripts": {
-    "start": "bun server.js",
-    "dev": "bun --watch server.js"
+    "start": "bun server.ts",
+    "dev": "bun --watch server.ts",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "hono": "^4.13.14",
-    "mongoose": "^9.11.4"
+    "hono": "^4.13.27",
+    "mongoose": "^9.13.6"
   }
 }

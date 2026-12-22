@@ -1,10 +1,11 @@
-import { App_error, App_response } from "../../../utils/app_outcome_handler.js";
-import register_service from "../service/register.service.js";
+import type { Context } from "hono";
+import { App_error, App_response } from "../../../utils/app_outcome_handler.ts";
+import register_service from "../service/register.service.ts";
 
-const max_length = 72;
-const min_length = 8;
+const max_length:number = 72;
+const min_length:number = 8;
 
-export async function register_controller(c) {
+export async function register_controller(c:Context) {
   const body = await c.req.json();
   const { name, password, repassword, email } = body;
 
@@ -45,7 +46,7 @@ export async function register_controller(c) {
     );
   }
 
-  await register_service({ name, email, password })
+  await register_service(name, email, password )
   return new App_response(
     "a user is registered successfully",
     200,

@@ -1,8 +1,8 @@
-import { Hono } from "hono";
+import { Hono, } from "hono";
 import { cors } from "hono/cors";
-import authentication_route from "./features/authentication/route/authentication.route.js";
-import anime_route from "./features/anime/route/anime.route.js";
-import { App_error } from "./utils/app_outcome_handler.js";
+import authentication_route from "./features/authentication/route/authentication.route.ts";
+import anime_route from "./features/anime/route/anime.route.ts";
+import { App_error } from "./utils/app_outcome_handler.ts";
 
 const app = new Hono();
 

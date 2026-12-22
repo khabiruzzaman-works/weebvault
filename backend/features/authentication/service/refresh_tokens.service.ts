@@ -1,11 +1,11 @@
 import { verify } from "hono/jwt";
-import variables from "../../../config/ENV_VARIABLES.js";
-import { App_error } from "../../../utils/app_outcome_handler.js";
-import User from "../../user/model/user.model.js";
-import { hash_token } from "../../../utils/token_hasher.js";
-import { token_generator } from "../../../utils/tokens_generator.js";
+import variables from "../../../config/ENV_VARIABLES.ts";
+import { App_error } from "../../../utils/app_outcome_handler.ts";
+import User from "../../user/model/user.model.ts";
+import { hash_token } from "../../../utils/token_hasher.ts";
+import { token_generator } from "../../../utils/tokens_generator.ts";
 
-export default async function refresh_tokens_service(token) {
+export default async function refresh_tokens_service(token: string) {
   let decoded_user;
 
   try {
@@ -18,7 +18,7 @@ export default async function refresh_tokens_service(token) {
     throw new App_error("token is expired", 401, "INVALID_TOKEN");
   }
 
-  const authorized_user = await User.findById(decoded_user._id).select(
+  const authorized_user = await User.findById(decoded_user._id as string).select(
     "-password",
   );
   if (!authorized_user) {
@@ -33,13 +33,13 @@ export default async function refresh_tokens_service(token) {
   }
 
   const new_access_token = await token_generator(
-    { _id: authorized_user._id },
+    { _id: authorized_user._id.toString() },
     "access",
   );
   const new_refresh_token = await token_generator(
     {
       name: authorized_user.name,
-      _id: authorized_user._id,
+      _id: authorized_user._id.toString(),
       email: authorized_user.email,
     },
     "refresh",

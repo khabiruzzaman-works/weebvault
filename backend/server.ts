@@ -1,6 +1,6 @@
-import app from "./app.js";
-import variables from "./config/ENV_VARIABLES.js";
-import connect_to_db from "./config/mongodb.js";
+import app from "./app.ts";
+import variables from "./config/ENV_VARIABLES.ts";
+import connect_to_db from "./config/mongodb.ts";
 
 try {
  await connect_to_db();
